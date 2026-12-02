@@ -22,10 +22,15 @@ impl Intro {
             return true;
         }
 
-        let tapped = is_mouse_button_pressed(MouseButton::Left)
-            || touches().iter().any(|touch| touch.phase == TouchPhase::Started);
-        if tapped {
-            if skip_button().contains(mouse_position().into()) && is_mouse_button_pressed(MouseButton::Left) {
+        let pointer = if is_mouse_button_pressed(MouseButton::Left) {
+            Some(mouse_position().into())
+        } else {
+            touches().iter()
+                .find(|touch| touch.phase == TouchPhase::Started)
+                .map(|touch| touch.position)
+        };
+        if let Some(pointer) = pointer {
+            if skip_button().contains(pointer) {
                 return true;
             }
             self.page += 1;
