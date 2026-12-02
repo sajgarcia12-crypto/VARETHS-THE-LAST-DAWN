@@ -2,8 +2,22 @@
 name = "vareths-the-last-dawn"
 version = "0.1.0"
 edition = "2021"
-description = "VARETHS: THE LAST DAWN - Android-first 2D adventure prototype"
+description = "VARETHS: THE LAST DAWN - Android-first 2D dark fantasy adventure prototype"
 license = "UNLICENSED"
 
 [dependencies]
 macroquad = "0.4"
+
+[package.metadata.android]
+package_name = "com.vareths.thelastdawn"
+label = "VARETHS: THE LAST DAWN"
+android_version = 35
+target_sdk_version = 35
+min_sdk_version = 23
+version_code = 1
+version_name = "0.1.0-prealpha"
+build_targets = ["aarch64-linux-android"]
+
+[package.metadata.android.activity_attributes]
+"android:exported" = "true"
+"android:screenOrientation" = "landscape"
