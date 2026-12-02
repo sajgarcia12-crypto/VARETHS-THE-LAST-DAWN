@@ -43,7 +43,7 @@ async fn main() {
                 in_game = true;
             }
         } else if in_game {
-            if is_key_pressed(KeyCode::Escape) {
+            if is_key_pressed(KeyCode::Escape) || pause_button_pressed() {
                 let position = player.position();
                 let _ = save::save_slot(active_slot, save::SlotSave {
                     player_x: position.x,
@@ -74,7 +74,11 @@ async fn main() {
             player.draw();
             input::draw_controls();
             draw_text("VARETHS - PRE-ALFA", 20.0, 32.0, 24.0, LIGHTGRAY);
-            draw_text("ESC: GUARDAR Y VOLVER AL MENU", 20.0, 58.0, 16.0, GRAY);
+            draw_text("MUEVETE Y EXPLORA", 20.0, 58.0, 16.0, GRAY);
+            let pause = pause_button_rect();
+            draw_rectangle(pause.x, pause.y, pause.w, pause.h, Color::from_rgba(25, 36, 50, 220));
+            draw_rectangle_lines(pause.x, pause.y, pause.w, pause.h, 1.5, Color::from_rgba(190, 205, 215, 220));
+            draw_text("PAUSA", pause.x + 19.0, pause.y + 24.0, 16.0, WHITE);
         } else {
             clear_background(BLACK);
             if let menu::MenuAction::StartGame(slot) = menu.update().await {
@@ -92,4 +96,18 @@ async fn main() {
 
         next_frame().await;
     }
+}
+
+fn pause_button_rect() -> Rect {
+    Rect::new(screen_width() - 112.0, 16.0, 96.0, 36.0)
+}
+
+fn pause_button_pressed() -> bool {
+    let button = pause_button_rect();
+    if is_mouse_button_pressed(MouseButton::Left) && button.contains(mouse_position().into()) {
+        return true;
+    }
+    touches().iter().any(|touch| {
+        touch.phase == TouchPhase::Started && button.contains(touch.position)
+    })
 }
