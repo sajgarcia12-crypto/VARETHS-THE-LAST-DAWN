@@ -24,13 +24,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Install Android SDK components
+        uses: android-actions/setup-android@v3
+      - name: Install Android API and NDK
+        run: sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0" "ndk;27.2.12479018"
       - name: Build APK with Macroquad Android toolchain
         run: |
           docker run --rm \
             -v "$PWD":/root/src \
+            -v "$ANDROID_HOME":/opt/android-sdk-linux \
+            -e ANDROID_HOME=/opt/android-sdk-linux \
+            -e ANDROID_SDK_ROOT=/opt/android-sdk-linux \
             -w /root/src \
             notfl3/cargo-apk \
-            bash -lc 'yes | /opt/android-sdk-linux/cmdline-tools/latest/bin/sdkmanager "platforms;android-35" >/dev/null && cargo quad-apk build --release'
+            cargo quad-apk build --release
       - name: Upload installable APK
         uses: actions/upload-artifact@v4
         with:
