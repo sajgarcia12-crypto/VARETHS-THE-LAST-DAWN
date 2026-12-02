@@ -39,7 +39,7 @@ jobs:
             -e ANDROID_SDK_ROOT=/opt/android-sdk-linux \
             -w /root/src \
             notfl3/cargo-apk \
-            bash -lc 'rustup update stable && rustup default stable && rustc --version && cargo quad-apk build --release'
+            bash -lc 'rustup update stable && rustup default stable && rustup target add aarch64-linux-android && rustc --version && rustup target list --installed && cargo quad-apk build --release'
       - name: Upload installable APK
         uses: actions/upload-artifact@v4
         with:
