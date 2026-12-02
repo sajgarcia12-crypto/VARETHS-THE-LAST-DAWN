@@ -6,7 +6,7 @@ description = "VARETHS: THE LAST DAWN - Android-first 2D dark fantasy adventure 
 license = "UNLICENSED"
 
 [dependencies]
-macroquad = "0.4"
+macroquad = "0.4"\nquad-storage = "0.1.3"
 
 [package.metadata.android]
 package_name = "com.vareths.thelastdawn"
