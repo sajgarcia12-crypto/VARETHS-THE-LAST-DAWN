@@ -1,30 +1,39 @@
 # VARETHS: THE LAST DAWN
 
-A 2D dark-fantasy adventure game. This repository contains the Android-first game project, kept completely separate from BlockForge Studio.
+A 2D dark-fantasy adventure made with Rust and Macroquad. This repository is independent from BlockForge Studio.
 
-## Current prototype
+## First pre-alpha scope
 
-The first milestone is a playable Rust prototype made with Macroquad:
-- A cube player and cube platforms.
-- Touch joystick and jump button for Android.
-- Keyboard controls for desktop testing.
-- Basic gravity, jumping, and platform collision.
+- Animated title menu and five independent save slots.
+- Cinematic prologue for a new save, with touch-to-advance and skip.
+- Separate save data per slot, including player position.
+- Basic 2D movement, gravity, jumping and block platforms.
+- Touch joystick and jump button, with keyboard fallback for desktop testing.
+- Android ARM64 APK build through GitHub Actions.
+
+This is an early playable prototype, not the finished game. The protagonist and city in the prologue are temporary silhouettes, and the world still uses placeholder blocks. Music, final illustrations, enemies, full levels, camera system and settings are not implemented yet.
 
 ## Technology
-- Rust
+
+- Rust 2021
 - Macroquad 0.4
 
-## Run locally
-Install Rust, then run:
+## Build locally
+
+Install Rust and run:
 
 ```sh
 cargo run
 ```
 
+## Android pre-alpha APK
+
+Every push to `main` runs the Rust compile check and, if it passes, attempts an Android ARM64 APK build. When successful, open the repository's **Actions** tab, select the latest successful run, and download the `vareths-android-prealpha` artifact.
+
+The APK is a debug-signed test build for installing on a compatible Android device. It is not a Play Store release.
+
 ## Project structure
 
 - `src/`: game source code.
-- `assets/`: art, audio, and other game assets.
-- `docs/`: design notes and development milestones.
-
-Android packaging and device testing will be added as a separate milestone after the desktop prototype is verified.
+- `assets/`: future original art and audio.
+- `docs/`: development notes.
