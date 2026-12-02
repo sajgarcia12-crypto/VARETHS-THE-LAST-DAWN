@@ -18,6 +18,10 @@ impl Intro {
         self.page_time += delta;
         self.total_time += delta;
 
+        if self.page >= 3 {
+            return self.page_time >= 1.0;
+        }
+
         if is_key_pressed(KeyCode::Escape) || is_key_pressed(KeyCode::Enter) {
             return true;
         }
@@ -36,16 +40,13 @@ impl Intro {
             self.page += 1;
             self.page_time = 0.0;
             if self.page >= 3 {
-                return true;
+                self.page_time = 0.0;
             }
         }
 
-        if self.page_time >= PAGE_SECONDS {
+        if self.page < 3 && self.page_time >= PAGE_SECONDS {
             self.page += 1;
             self.page_time = 0.0;
-            if self.page >= 3 {
-                return true;
-            }
         }
         false
     }
@@ -119,6 +120,17 @@ impl Intro {
         draw_rectangle(skip.x, skip.y, skip.w, skip.h, Color::from_rgba(20, 28, 39, 190));
         draw_rectangle_lines(skip.x, skip.y, skip.w, skip.h, 1.0, Color::from_rgba(170, 185, 192, 180));
         draw_text("SALTAR", skip.x + 13.0, skip.y + 23.0, 14.0, WHITE);
+
+        let overlay_alpha = if self.page >= 3 {
+            self.page_time.clamp(0.0, 1.0)
+        } else if self.total_time < 1.0 {
+            1.0 - self.total_time
+        } else {
+            0.0
+        };
+        if overlay_alpha > 0.0 {
+            draw_rectangle(0.0, 0.0, w, h, Color::new(0.0, 0.0, 0.0, overlay_alpha));
+        }
     }
 }
 
