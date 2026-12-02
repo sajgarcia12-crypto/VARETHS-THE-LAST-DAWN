@@ -45,7 +45,7 @@ impl Player {
             landed = true;
         }
 
-        // One-way platform collision: the player can land on top while falling.
+        // One-way platform collision: land only while descending through a platform top.
         if self.velocity.y >= 0.0 {
             for platform in world::platforms() {
                 let current_bottom = self.position.y + PLAYER_SIZE;
@@ -67,7 +67,20 @@ impl Player {
         self.position.x = self.position.x.clamp(0.0, screen_width() - PLAYER_SIZE);
     }
 
-    pub fn position(&self) -> Vec2 {\n        self.position\n    }\n\n    pub fn set_position(&mut self, position: Vec2) {\n        self.position = vec2(\n            position.x.clamp(0.0, (screen_width() - PLAYER_SIZE).max(0.0)),\n            position.y.clamp(0.0, (screen_height() - PLAYER_SIZE).max(0.0)),\n        );\n        self.velocity = Vec2::ZERO;\n        self.grounded = false;\n    }\n\n    pub fn draw(&self) {
+    pub fn position(&self) -> Vec2 {
+        self.position
+    }
+
+    pub fn set_position(&mut self, position: Vec2) {
+        self.position = vec2(
+            position.x.clamp(0.0, (screen_width() - PLAYER_SIZE).max(0.0)),
+            position.y.clamp(0.0, (screen_height() - PLAYER_SIZE).max(0.0)),
+        );
+        self.velocity = Vec2::ZERO;
+        self.grounded = false;
+    }
+
+    pub fn draw(&self) {
         draw_rectangle(
             self.position.x,
             self.position.y,
