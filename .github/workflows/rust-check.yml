@@ -1,16 +1,40 @@
-name: Rust checks
+name: VARETHS pre-alpha checks and Android APK
 
 on:
   push:
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
 
 jobs:
   check:
+    name: Rust compile check
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
       - name: Check project
-        run: cargo check
+        run: cargo check --locked
+
+  android-apk:
+    name: Build Android pre-alpha APK
+    needs: check
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build APK with Macroquad Android toolchain
+        run: |
+          docker run --rm \
+            -v "$PWD":/root/src \
+            -w /root/src \
+            notfl3/cargo-apk \
+            cargo quad-apk build --release
+      - name: Upload installable APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: vareths-android-prealpha
+          path: target/android-artifacts/release/apk/*.apk
+          if-no-files-found: error
+          retention-days: 14
