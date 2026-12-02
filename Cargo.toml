@@ -1,0 +1,9 @@
+[package]
+name = "vareths-the-last-dawn"
+version = "0.1.0"
+edition = "2021"
+description = "VARETHS: THE LAST DAWN - Android-first 2D adventure prototype"
+license = "UNLICENSED"
+
+[dependencies]
+macroquad = "0.4"
