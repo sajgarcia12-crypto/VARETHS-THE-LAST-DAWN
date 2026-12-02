@@ -1,6 +1,6 @@
 use macroquad::prelude::*;
 
-use crate::input::Controls;
+use crate::{input::Controls, world};
 
 const PLAYER_SIZE: f32 = 34.0;
 const MOVE_SPEED: f32 = 260.0;
@@ -23,6 +23,8 @@ impl Player {
     }
 
     pub fn update(&mut self, delta: f32, controls: Controls) {
+        let previous_bottom = self.position.y + PLAYER_SIZE;
+
         self.velocity.x = controls.move_x * MOVE_SPEED;
         self.velocity.y += GRAVITY * delta;
 
@@ -34,13 +36,34 @@ impl Player {
         self.position.x += self.velocity.x * delta;
         self.position.y += self.velocity.y * delta;
 
+        let mut landed = false;
         let floor_y = screen_height() - 70.0;
-        if self.position.y + PLAYER_SIZE > floor_y {
+
+        if self.velocity.y >= 0.0 && self.position.y + PLAYER_SIZE >= floor_y {
             self.position.y = floor_y - PLAYER_SIZE;
             self.velocity.y = 0.0;
-            self.grounded = true;
+            landed = true;
         }
 
+        // One-way platform collision: the player can land on top while falling.
+        if self.velocity.y >= 0.0 {
+            for platform in world::platforms() {
+                let current_bottom = self.position.y + PLAYER_SIZE;
+                let overlaps_x = self.position.x + PLAYER_SIZE > platform.x
+                    && self.position.x < platform.x + platform.w;
+                let crossed_top = previous_bottom <= platform.y
+                    && current_bottom >= platform.y;
+
+                if overlaps_x && crossed_top {
+                    self.position.y = platform.y - PLAYER_SIZE;
+                    self.velocity.y = 0.0;
+                    landed = true;
+                    break;
+                }
+            }
+        }
+
+        self.grounded = landed;
         self.position.x = self.position.x.clamp(0.0, screen_width() - PLAYER_SIZE);
     }
 
