@@ -1,4 +1,5 @@
 mod input;
+mod menu;
 mod player;
 mod world;
 
@@ -18,21 +19,35 @@ fn window_conf() -> Conf {
 
 #[macroquad::main(window_conf)]
 async fn main() {
+    let mut menu = menu::Menu::new().await;
     let mut player = player::Player::new();
+    let mut in_game = false;
 
     loop {
         let delta = get_frame_time().min(1.0 / 30.0);
-        let controls = input::read_controls();
 
-        player.update(delta, controls);
-        clear_background(Color::from_rgba(18, 20, 29, 255));
+        if in_game {
+            if is_key_pressed(KeyCode::Escape) {
+                in_game = false;
+            } else {
+                let controls = input::read_controls();
+                player.update(delta, controls);
+            }
 
-        world::draw_world();
-        player.draw();
-        input::draw_controls();
-
-        draw_text("VARETHS - PROTOTIPO RUST", 20.0, 32.0, 24.0, LIGHTGRAY);
-        draw_text("Joystick / A-D o flechas | Saltar / espacio", 20.0, 58.0, 18.0, GRAY);
+            clear_background(Color::from_rgba(18, 20, 29, 255));
+            world::draw_world();
+            player.draw();
+            input::draw_controls();
+            draw_text("VARETHS - PROTOTIPO", 20.0, 32.0, 24.0, LIGHTGRAY);
+            draw_text("ESC: VOLVER AL MENU", 20.0, 58.0, 18.0, GRAY);
+        } else {
+            clear_background(BLACK);
+            if let menu::MenuAction::StartGame(_slot) = menu.update().await {
+                player = player::Player::new();
+                in_game = true;
+            }
+            menu.draw();
+        }
 
         next_frame().await;
     }
