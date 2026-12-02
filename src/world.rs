@@ -1,5 +1,14 @@
 use macroquad::prelude::*;
 
+pub fn platforms() -> [Rect; 3] {
+    let floor_y = screen_height() - 70.0;
+    [
+        Rect::new(330.0, floor_y - 92.0, 110.0, 22.0),
+        Rect::new(540.0, floor_y - 165.0, 110.0, 22.0),
+        Rect::new(745.0, floor_y - 105.0, 110.0, 22.0),
+    ]
+}
+
 pub fn draw_world() {
     let floor_y = screen_height() - 70.0;
 
@@ -18,8 +27,7 @@ pub fn draw_world() {
         Color::from_rgba(135, 148, 170, 255),
     );
 
-    // Temporary cube platforms for the first movement test.
-    draw_rectangle(330.0, floor_y - 92.0, 110.0, 22.0, GRAY);
-    draw_rectangle(540.0, floor_y - 165.0, 110.0, 22.0, GRAY);
-    draw_rectangle(745.0, floor_y - 105.0, 110.0, 22.0, GRAY);
+    for platform in platforms() {
+        draw_rectangle(platform.x, platform.y, platform.w, platform.h, GRAY);
+    }
 }
