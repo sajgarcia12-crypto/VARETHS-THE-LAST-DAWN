@@ -30,7 +30,7 @@ jobs:
             -v "$PWD":/root/src \
             -w /root/src \
             notfl3/cargo-apk \
-            cargo quad-apk build --release
+            bash -lc 'yes | /opt/android-sdk-linux/cmdline-tools/latest/bin/sdkmanager "platforms;android-35" >/dev/null && cargo quad-apk build --release'
       - name: Upload installable APK
         uses: actions/upload-artifact@v4
         with:
