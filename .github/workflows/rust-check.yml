@@ -30,7 +30,7 @@ jobs:
           packages: platform-tools
       - name: Install Android API and NDK
         run: sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0" "ndk;27.2.12479018"
-      - name: Build APK with Macroquad Android toolchain
+      - name: Build APK with current Rust toolchain
         run: |
           docker run --rm \
             -v "$PWD":/root/src \
@@ -39,7 +39,7 @@ jobs:
             -e ANDROID_SDK_ROOT=/opt/android-sdk-linux \
             -w /root/src \
             notfl3/cargo-apk \
-            cargo quad-apk build --release
+            bash -lc 'rustup update stable && rustup default stable && rustc --version && cargo quad-apk build --release'
       - name: Upload installable APK
         uses: actions/upload-artifact@v4
         with:
