@@ -1,5 +1,5 @@
 use macroquad::prelude::*;
-use macroquad::file::{load_file, save_file};
+use crate::save;
 
 const SAVE_PATH: &str = "vareths_save_slots.dat";
 const SLOT_COUNT: usize = 5;
@@ -26,11 +26,8 @@ pub struct Menu {
 impl Menu {
     pub async fn new() -> Self {
         let mut slots = [false; SLOT_COUNT];
-        if let Ok(bytes) = load_file(SAVE_PATH).await {
-            let saved = String::from_utf8_lossy(&bytes);
-            for (index, value) in saved.trim().split(',').enumerate().take(SLOT_COUNT) {
-                slots[index] = value == "1";
-            }
+        for (index, used) in slots.iter_mut().enumerate() {
+            *used = save::load_slot(index).await.is_some();
         }
 
         Self {
@@ -62,12 +59,6 @@ impl Menu {
 
                 for index in 0..SLOT_COUNT {
                     if slot_button(index).contains(pointer) {
-                        self.slots[index] = true;
-                        let encoded = self.slots.iter()
-                            .map(|used| if *used { "1" } else { "0" })
-                            .collect::<Vec<_>>()
-                            .join(",");
-                        let _ = save_file(SAVE_PATH, encoded.as_bytes()).await;
                         return MenuAction::StartGame(index);
                     }
                 }
@@ -75,6 +66,12 @@ impl Menu {
         }
 
         MenuAction::None
+    }
+
+    pub async fn refresh_slots(&mut self) {
+        for index in 0..SLOT_COUNT {
+            self.slots[index] = save::load_slot(index).await.is_some();
+        }
     }
 
     pub fn draw(&self) {
@@ -121,8 +118,8 @@ impl Menu {
     }
 
     fn draw_slots(&self) {
-        draw_centered("SELECCIONA TU PARTIDA", 105.0, 34.0, WHITE);
-        draw_centered("CINCO LUGARES PARA CINCO AVENTURAS", 137.0, 16.0,
+        draw_centered("SELECCIONA TU PARTIDA", screen_height() * 0.13, 30.0, WHITE);
+        draw_centered("CINCO LUGARES PARA CINCO AVENTURAS", screen_height() * 0.18, 15.0,
             Color::from_rgba(220, 226, 232, 220));
 
         for index in 0..SLOT_COUNT {
@@ -137,9 +134,9 @@ impl Menu {
                 Color::from_rgba(210, 222, 231, 190));
 
             let label = format!("PARTIDA {}", index + 1);
-            draw_text(&label, rect.x + 22.0, rect.y + 34.0, 23.0, WHITE);
+            draw_text(&label, rect.x + 22.0, rect.y + rect.h * 0.48, 19.0, WHITE);
             let status = if self.slots[index] { "CONTINUAR" } else { "NUEVA PARTIDA" };
-            draw_text(status, rect.x + 22.0, rect.y + 61.0, 15.0,
+            draw_text(status, rect.x + 22.0, rect.y + rect.h * 0.82, 12.0,
                 Color::from_rgba(205, 218, 228, 220));
         }
 
@@ -168,16 +165,16 @@ fn settings_button() -> Rect {
 }
 
 fn back_button() -> Rect {
-    Rect::new(screen_width() * 0.5 - 95.0, screen_height() - 82.0, 190.0, 48.0)
+    let width = 180.0_f32.min(screen_width() - 32.0);
+    Rect::new((screen_width() - width) * 0.5, screen_height() - 48.0, width, 36.0)
 }
 
 fn slot_button(index: usize) -> Rect {
-    let width = 340.0;
-    let height = 76.0;
-    let gap = 12.0;
-    let total = SLOT_COUNT as f32 * height + (SLOT_COUNT as f32 - 1.0) * gap;
-    let start_y = (screen_height() - total) * 0.5 + 12.0;
-    Rect::new(screen_width() * 0.5 - width * 0.5,
+    let width = 400.0_f32.min(screen_width() - 28.0);
+    let height = ((screen_height() * 0.70 - 102.0) / SLOT_COUNT as f32).clamp(32.0, 54.0);
+    let gap = 8.0;
+    let start_y = screen_height() * 0.30;
+    Rect::new((screen_width() - width) * 0.5,
         start_y + index as f32 * (height + gap), width, height)
 }
 
