@@ -1,26 +1,28 @@
 # Development plan
 
-## Milestone 1 — Rust movement prototype
-- [x] Create the Rust project structure.
-- [x] Add a Macroquad game loop.
-- [x] Add a temporary cube player and block platforms.
-- [x] Add touch joystick and jump button.
-- [x] Add keyboard fallback for desktop testing.
-- [ ] Verify compilation and gameplay on a desktop target.
-- [ ] Build and test on a real Android device.
+## First pre-alpha
+- [x] Rust + Macroquad project structure.
+- [x] Animated title screen and five save-slot buttons.
+- [x] Independent save files per slot.
+- [x] Save and restore the player's last position.
+- [x] New-game cinematic prologue with touch-to-advance and skip.
+- [x] Touch joystick and jump button.
+- [x] Basic gravity, jumping and platform landing.
+- [x] Android ARM64 build workflow configured.
+- [ ] Confirm Rust CI passes on the latest commit.
+- [ ] Confirm the Android APK artifact is generated.
+- [ ] Install and test on a real Android device.
 
-## Milestone 2 — Basic platform gameplay
-- Add proper platform collision (including landing on raised platforms).
-- Add camera behavior and a test room.
-- Tune movement, jump height, and touch-control response.
-- Add pause and restart.
-
-## Milestone 3 — Replace placeholders
-- Import original hand-drawn character and environment art.
-- Add animation states and sound.
-- Preserve the placeholder test scene as a developer test level.
+## After the pre-alpha
+- Replace placeholder silhouettes and blocks with original art.
+- Add background music and sound effects.
+- Add a proper camera-follow system and larger test level.
+- Improve collision, pause, restart and accessibility.
+- Add enemies, animation states, checkpoints and chapter progression.
+- Add real settings.
 
 ## Project rules
 - This repository is independent from BlockForge Studio.
-- Keep platform-specific build configuration isolated.
-- Do not add production art before the basic movement test is stable.
+- Keep Rust and Macroquad for this prototype.
+- Do not claim an APK is ready until GitHub Actions actually uploads it and it has been checked.
+- Do not use assets copied from other games.
