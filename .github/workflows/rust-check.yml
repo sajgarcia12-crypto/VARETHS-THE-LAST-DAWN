@@ -24,7 +24,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Install Java 17 on runner
+      - name: Install Java 8 for legacy cargo-apk runtime lookup
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '8'
+      - name: Install Java 17 for Android D8
         uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -40,13 +45,14 @@ jobs:
           docker run --rm \
             -v "$PWD":/root/src \
             -v "$ANDROID_HOME":/opt/android-sdk-linux \
-            -v "$JAVA_HOME":/opt/java:ro \
+            -v "$JAVA_HOME_8_X64":/opt/java8:ro \
+            -v "$JAVA_HOME_17_X64":/opt/java17:ro \
             -e ANDROID_HOME=/opt/android-sdk-linux \
             -e ANDROID_SDK_ROOT=/opt/android-sdk-linux \
-            -e JAVA_HOME=/opt/java \
+            -e JAVA_HOME=/opt/java8 \
             -w /root/src \
             notfl3/cargo-apk \
-            bash -lc 'export PATH="$JAVA_HOME/bin:$PATH" && java -version && rustup update stable && rustup default stable && rustup target add aarch64-linux-android && rustc --version && rustup target list --installed && cargo quad-apk build --release'
+            bash -lc 'export PATH="/opt/java17/bin:$PATH" && java -version && test -f "$JAVA_HOME/jre/lib/rt.jar" && rustup update stable && rustup default stable && rustup target add aarch64-linux-android && rustc --version && rustup target list --installed && cargo quad-apk build --release'
       - name: Upload installable APK
         uses: actions/upload-artifact@v4
         with:
