@@ -37,7 +37,7 @@ jobs:
             -v "$ANDROID_HOME":/opt/android-sdk-linux \
             -w /root/src \
             notfl3/cargo-apk \
-            cargo quad-apk build --release
+            bash -lc 'rustup update stable && rustup default stable && rustup target add aarch64-linux-android && cargo quad-apk build --release'
       - name: Verify APK was generated
         run: |
           find target/android-artifacts/release/apk -maxdepth 1 -type f -name '*.apk' -print -quit | grep -q .
