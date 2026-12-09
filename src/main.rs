@@ -225,7 +225,6 @@ fn read_touch_controls(
         }
     }
 
-    let _ = time.delta_seconds();
 }
 
 fn move_player(
