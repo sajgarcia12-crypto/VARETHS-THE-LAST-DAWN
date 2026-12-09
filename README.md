@@ -1,39 +1,34 @@
-# VARETHS: THE LAST DAWN
+# VARETHS: THE LAST DAWN — 3D prototype
 
-A 2D dark-fantasy adventure made with Rust and Macroquad. This repository is independent from BlockForge Studio.
+This branch contains the first 3D arena prototype. The original 2D project remains preserved on `main`.
 
-## First pre-alpha scope
+## Current prototype
 
-- Animated title menu and five independent save slots.
-- Cinematic prologue for a new save, with touch-to-advance and skip.
-- Separate save data per slot, including player position.
-- Basic 2D movement, gravity, jumping and block platforms.
-- Touch joystick and jump button, with keyboard fallback for desktop testing.
-- Android ARM64 APK build through GitHub Actions.
-
-This is an early playable prototype, not the finished game. The protagonist and city in the prologue are temporary silhouettes, and the world still uses placeholder blocks. Music, final illustrations, enemies, full levels, camera system and settings are not implemented yet.
+- Small 3D arena with a floor, perimeter walls, corner pillars and simple markings.
+- Temporary capsule character.
+- Third-person camera that follows the character.
+- Touch joystick on the lower-left side for movement in four directions.
+- Touch button on the lower-right side for jumping.
+- Keyboard fallback for desktop checks (WASD or arrow keys, Space to jump).
+- Lightweight geometry and no real-time shadows for the first mobile performance test.
 
 ## Technology
 
 - Rust 2021
-- Macroquad 0.4
+- Bevy 0.15
+- Android ARM64 target
+- Android NativeActivity packaging for compatibility with the current cargo-apk workflow.
 
-## Build locally
+## Test build
 
-Install Rust and run:
+The workflow in `.github/workflows/rust-check.yml` runs a Rust check and then attempts to build an Android APK. The build has not yet been confirmed on a physical device.
 
-```sh
-cargo run
-```
+To start it manually, open **Actions**, select **VARETHS 3D Android prototype**, choose this branch (`prototype/arena-3d-touch`), and run the workflow. If it succeeds, download the `vareths-arena3d-android` artifact from that run.
 
-## Android pre-alpha APK
+## Next steps
 
-Every push to `main` runs the Rust compile check and, if it passes, attempts an Android ARM64 APK build. When successful, open the repository's **Actions** tab, select the latest successful run, and download the `vareths-android-prealpha` artifact.
-
-The APK is a debug-signed test build for installing on a compatible Android device. It is not a Play Store release.
-
-## Project structure
-
-- `src/`: game source code.
-- `assets/`: future original art and audio.
-- `docs/`: development notes.
+1. Confirm the Rust check and Android APK build.
+2. Install and test on a real Android phone.
+3. Tune joystick response, camera distance and performance.
+4. Replace the capsule with a proper character model.
+5. Add combat only after movement and camera feel reliable.
