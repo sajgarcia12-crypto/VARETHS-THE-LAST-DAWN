@@ -24,27 +24,34 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
+      - name: Install Java 8 for cargo-apk compatibility
+        uses: actions/setup-java@v4
         with:
-          targets: aarch64-linux-android
-      - uses: actions/setup-java@v4
+          distribution: temurin
+          java-version: '8'
+      - name: Install Java 17 for Android build tools
+        uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
-      - uses: android-actions/setup-android@v3
+      - name: Install Android SDK
+        uses: android-actions/setup-android@v3
         with:
           packages: platform-tools
       - name: Install Android API and NDK
-        run: sdkmanager "platforms;android-35" "build-tools;35.0.0" "ndk;27.2.12479018"
-      - name: Install cargo-apk
-        run: cargo install cargo-apk --locked
-      - name: Build APK
-        run: cargo apk build --release --target aarch64-linux-android
-        env:
-          ANDROID_HOME: ${{ env.ANDROID_HOME }}
-          ANDROID_NDK_HOME: ${{ env.ANDROID_HOME }}/ndk/27.2.12479018
-      - name: Locate APK
-        run: find target -type f -name '*.apk' -print
+        run: sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0" "ndk;27.2.12479018"
+      - name: Build NativeActivity APK
+        run: |
+          docker run --rm \
+            -v "$PWD":/root/src \
+            -v "$ANDROID_HOME":/opt/android-sdk-linux \
+            -v "$JAVA_HOME_8_X64":/opt/java8:ro \
+            -v "$JAVA_HOME_17_X64":/opt/java17:ro \
+            -w /root/src \
+            notfl3/cargo-apk \
+            bash -lc 'export ANDROID_HOME=/opt/android-sdk-linux; export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/27.2.12479018"; export JAVA_HOME=/opt/java8/jre; export PATH="/opt/java17/bin:$PATH"; test -f "$JAVA_HOME/lib/rt.jar"; rustup update stable && rustup default stable && rustup target add aarch64-linux-android && cargo apk build --release --target aarch64-linux-android'
+      - name: Verify APK was generated
+        run: find target -type f -name '*.apk' -print -quit | grep -q .
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
