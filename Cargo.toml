@@ -4,9 +4,11 @@ version = "0.2.0"
 edition = "2021"
 description = "VARETHS: THE LAST DAWN - Android-first 3D arena prototype"
 license = "UNLICENSED"
+autobins = false
 
 [lib]
 name = "vareths_the_last_dawn"
+path = "src/main.rs"
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
