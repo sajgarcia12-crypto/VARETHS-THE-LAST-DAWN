@@ -2,7 +2,7 @@
 name = "vareths-the-last-dawn"
 version = "0.2.0"
 edition = "2021"
-description = "VARETHS 3D arena movement prototype for Android"
+description = "VARETHS: THE LAST DAWN - Android-first 3D arena prototype"
 license = "UNLICENSED"
 
 [lib]
@@ -10,7 +10,19 @@ name = "vareths_the_last_dawn"
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
-bevy = { version = "0.15", features = ["android-game-activity"] }
+bevy = { version = "0.15", default-features = false, features = [
+    "android-native-activity",
+    "bevy_asset",
+    "bevy_core_pipeline",
+    "bevy_pbr",
+    "bevy_render",
+    "bevy_ui",
+    "bevy_winit",
+    "multi_threaded",
+    "png",
+    "tonemapping_luts",
+    "x11",
+] }
 
 [package.metadata.android]
 package_name = "com.vareths.thelastdawn"
