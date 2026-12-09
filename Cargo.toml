@@ -1,22 +1,25 @@
 [package]
 name = "vareths-the-last-dawn"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
-description = "VARETHS: THE LAST DAWN - Android-first 2D dark fantasy adventure prototype"
+description = "VARETHS 3D arena movement prototype for Android"
 license = "UNLICENSED"
 
+[lib]
+name = "vareths_the_last_dawn"
+crate-type = ["cdylib", "rlib"]
+
 [dependencies]
-macroquad = "0.4"
-quad-storage = "0.1.3"
+bevy = { version = "0.15", features = ["android-game-activity"] }
 
 [package.metadata.android]
 package_name = "com.vareths.thelastdawn"
-label = "VARETHS: THE LAST DAWN"
+label = "VARETHS 3D"
 android_version = 35
 target_sdk_version = 35
 min_sdk_version = 23
-version_code = 1
-version_name = "0.1.0-prealpha"
+version_code = 2
+version_name = "0.2.0-arena3d"
 build_targets = ["aarch64-linux-android"]
 
 [package.metadata.android.activity_attributes]
