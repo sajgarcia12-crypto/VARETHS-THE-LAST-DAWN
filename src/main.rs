@@ -146,9 +146,9 @@ fn setup(
             width: Val::Px(132.0),
             height: Val::Px(132.0),
             border: UiRect::all(Val::Px(3.0)),
-            border_radius: BorderRadius::all(Val::Percent(50.0)),
             ..default()
         },
+        border_radius: BorderRadius::all(Val::Percent(50.0)),
         background_color: BackgroundColor(Color::srgba(0.35, 0.48, 0.68, 0.24)),
         ..default()
     }).with_children(|parent| {
@@ -159,9 +159,9 @@ fn setup(
                 top: Val::Px(42.0),
                 width: Val::Px(42.0),
                 height: Val::Px(42.0),
-                border_radius: BorderRadius::all(Val::Percent(50.0)),
                 ..default()
             },
+            border_radius: BorderRadius::all(Val::Percent(50.0)),
             background_color: BackgroundColor(Color::srgba(0.78, 0.86, 1.0, 0.65)),
             ..default()
         });
@@ -175,9 +175,9 @@ fn setup(
             width: Val::Px(94.0),
             height: Val::Px(94.0),
             border: UiRect::all(Val::Px(3.0)),
-            border_radius: BorderRadius::all(Val::Percent(50.0)),
             ..default()
         },
+        border_radius: BorderRadius::all(Val::Percent(50.0)),
         background_color: BackgroundColor(Color::srgba(0.55, 0.24, 0.34, 0.58)),
         ..default()
     });
@@ -189,7 +189,6 @@ fn read_touch_controls(
     windows: Query<&Window, With<PrimaryWindow>>,
     mut movement: ResMut<MoveInput>,
     mut player_query: Query<&mut PlayerMotion, With<Player>>,
-    time: Res<Time>,
 ) {
     let Ok(window) = windows.get_single() else { return; };
     let size = Vec2::new(window.width(), window.height());
